@@ -1,6 +1,8 @@
 package io.github.derec4.compostable;
 
 import io.github.derec4.compostable.config.ConfigManager;
+import io.github.derec4.compostable.listeners.ComposterOnHopperInteract;
+import io.github.derec4.compostable.listeners.ComposterOnInteract;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -24,6 +26,8 @@ public final class Compostable extends JavaPlugin {
         // Plugin startup logic
         saveDefaultConfig();
         new ConfigManager(this).loadCustomCompostables();
+        getServer().getPluginManager().registerEvents(new ComposterOnInteract(), this);
+        getServer().getPluginManager().registerEvents(new ComposterOnHopperInteract(this), this);
 
         String version = getDescription().getVersion();
         @NotNull ConsoleCommandSender console = Bukkit.getConsoleSender();

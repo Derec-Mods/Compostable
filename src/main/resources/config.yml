@@ -1,3 +1,7 @@
 # Define each item and its compostable percent rate (0.0 to 1.0).
 items:
   ROTTEN_FLESH: 0.3
+  COD: 0.5
+  SALMON: 0.5
+  TROPICAL_FISH: 0.5
+  PUFFERFISH: 0.5
