@@ -1,5 +1,6 @@
 package io.github.derec4.compostable.listeners;
 
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -16,7 +17,7 @@ import java.util.Random;
 import static io.github.derec4.compostable.Compostable.customCompostables;
 
 public class ComposterOnInteract implements Listener {
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerCompost(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) {
             return;
@@ -42,11 +43,13 @@ public class ComposterOnInteract implements Listener {
                 return;
             }
 
-            item.setAmount(item.getAmount() - 1);
+            if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+                item.setAmount(item.getAmount() - 1);
+            }
 
             // Roll the dice to see if the compost level goes up
             double chance = customCompostables.get(item.getType());
-            if (Math.random() <= chance) {
+            if (composter.getLevel() == 0 || Math.random() <= chance) {
                 composter.setLevel(composter.getLevel() + 1);
                 block.setBlockData(composter);
 

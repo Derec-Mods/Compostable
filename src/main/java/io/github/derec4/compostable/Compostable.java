@@ -1,6 +1,8 @@
 package io.github.derec4.compostable;
 
 import io.github.derec4.compostable.config.ConfigManager;
+import io.github.derec4.compostable.listeners.ComposterOnHopperInteract;
+import io.github.derec4.compostable.listeners.ComposterOnInteract;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -24,13 +26,15 @@ public final class Compostable extends JavaPlugin {
         // Plugin startup logic
         saveDefaultConfig();
         new ConfigManager(this).loadCustomCompostables();
+        getServer().getPluginManager().registerEvents(new ComposterOnInteract(), this);
+        getServer().getPluginManager().registerEvents(new ComposterOnHopperInteract(this), this);
 
         String version = getDescription().getVersion();
         @NotNull ConsoleCommandSender console = Bukkit.getConsoleSender();
         console.sendMessage(Component.text(""));
-        console.sendMessage(Component.text("  |_______|                             ").color(NamedTextColor.GREEN));
-        console.sendMessage(Component.text("  | Derex |     Compostable Plugin v" + version).color(NamedTextColor.GREEN));
-        console.sendMessage(Component.text("  |_______|     Running on " + Bukkit.getName() + " - " + Bukkit.getVersion()).color(NamedTextColor.GREEN));
+        console.sendMessage(Component.text("  |_________|                             ").color(NamedTextColor.GREEN));
+        console.sendMessage(Component.text("  | DerexXD |     Compostable v" + version).color(NamedTextColor.GREEN));
+        console.sendMessage(Component.text("  |_________|     Running on " + Bukkit.getName() + " - " + Bukkit.getVersion()).color(NamedTextColor.GREEN));
         console.sendMessage(Component.text(""));
     }
 
