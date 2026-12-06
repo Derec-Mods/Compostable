@@ -10,6 +10,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Random;
@@ -33,18 +34,28 @@ public class ComposterOnInteract implements Listener {
             return;
         }
 
+        BlockData blockData = block.getBlockData();
+        if (!(blockData instanceof Levelled composter)) {
+            return;
+        }
+
+        // Max level is 7 (8 is when it's ready to collect, we don't add to 8)
+        if (composter.getLevel() >= composter.getMaximumLevel() - 1) {
+            return;
+        }
+
         // We found a custom item! Cancel vanilla logic.
         event.setCancelled(true);
-        BlockData blockData = block.getBlockData();
-        if (blockData instanceof Levelled composter) {
-            // pattern variable 4.1.2026
-            // Max level is 7 (8 is when it's ready to collect, we don't add to 8)
-            if (composter.getLevel() >= composter.getMaximumLevel() - 1) {
-                return;
-            }
+        {
 
             if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
                 item.setAmount(item.getAmount() - 1);
+            }
+
+            if (event.getHand() == EquipmentSlot.OFF_HAND) {
+                event.getPlayer().swingOffHand();
+            } else {
+                event.getPlayer().swingMainHand();
             }
 
             // Roll the dice to see if the compost level goes up
