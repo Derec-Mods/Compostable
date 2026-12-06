@@ -32,9 +32,9 @@ public final class Compostable extends JavaPlugin {
         String version = getDescription().getVersion();
         @NotNull ConsoleCommandSender console = Bukkit.getConsoleSender();
         console.sendMessage(Component.text(""));
-        console.sendMessage(Component.text("  |_______|                             ").color(NamedTextColor.GREEN));
-        console.sendMessage(Component.text("  | Derex |     Compostable Plugin v" + version).color(NamedTextColor.GREEN));
-        console.sendMessage(Component.text("  |_______|     Running on " + Bukkit.getName() + " - " + Bukkit.getVersion()).color(NamedTextColor.GREEN));
+        console.sendMessage(Component.text("  |_________|                             ").color(NamedTextColor.GREEN));
+        console.sendMessage(Component.text("  | DerexXD |     Compostable v" + version).color(NamedTextColor.GREEN));
+        console.sendMessage(Component.text("  |_________|     Running on " + Bukkit.getName() + " - " + Bukkit.getVersion()).color(NamedTextColor.GREEN));
         console.sendMessage(Component.text(""));
     }
 

@@ -49,7 +49,7 @@ public class ComposterOnInteract implements Listener {
 
             // Roll the dice to see if the compost level goes up
             double chance = customCompostables.get(item.getType());
-            if (Math.random() <= chance) {
+            if (composter.getLevel() == 0 || Math.random() <= chance) {
                 composter.setLevel(composter.getLevel() + 1);
                 block.setBlockData(composter);
 

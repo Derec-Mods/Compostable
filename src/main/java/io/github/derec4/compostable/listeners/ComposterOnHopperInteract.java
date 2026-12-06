@@ -123,7 +123,7 @@ public class ComposterOnHopperInteract implements Listener {
             target.setAmount(target.getAmount() - 1);
 
             double chance = customCompostables.get(type);
-            if (Math.random() <= chance) {
+            if (composter.getLevel() == 0 || Math.random() <= chance) {
                 composter.setLevel(composter.getLevel() + 1);
                 composterBlock.setBlockData(composter);
                 composterBlock.getWorld().playSound(composterBlock.getLocation(), Sound.BLOCK_COMPOSTER_FILL_SUCCESS, 1.0f, 1.0f);
