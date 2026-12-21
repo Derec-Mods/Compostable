@@ -9,6 +9,7 @@ import org.bukkit.block.Hopper;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Directional;
 import org.bukkit.block.data.Levelled;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -19,6 +20,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.io.File;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
@@ -28,10 +30,25 @@ import static io.github.derec4.compostable.Compostable.customCompostables;
 public class ComposterOnHopperInteract implements Listener {
     private Compostable plugin;
     private Set<Location> activeHoppers = new HashSet<>();
+    private final long transferInterval;
     private BukkitTask task;
 
     public ComposterOnHopperInteract(Compostable plugin) {
         this.plugin = plugin;
+        this.transferInterval = Math.max(1L, readTransferInterval());
+    }
+
+    /**
+     * Reads the hopper transfer interval from the server configuration.
+     */
+    private long readTransferInterval() {
+        try {
+            return plugin.getServer().spigot().getConfig().getLong("world-settings.default.ticks-per.hopper-transfer", 8L);
+        } catch (NoSuchMethodError e) {
+            // Paper 26.4 removed Spigot#getConfig() and moved this setting from spigot.yml to paper-world-defaults.yml
+            File paperConfig = new File("config", "paper-world-defaults.yml");
+            return YamlConfiguration.loadConfiguration(paperConfig).getLong("tick-rates.hopper-transfer", 8L);
+        }
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -80,8 +97,7 @@ public class ComposterOnHopperInteract implements Listener {
 
         activeHoppers.add(hopperBlock.getLocation());
         if (task == null || task.isCancelled()) {
-            long interval = Math.max(1L, plugin.getServer().spigot().getConfig().getLong("world-settings.default.ticks-per.hopper-transfer", 8L));
-            task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::processHoppers, 1L, interval);
+            task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::processHoppers, 1L, transferInterval);
         }
     }
 
