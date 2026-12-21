@@ -12,7 +12,7 @@ _This was created for use on my forever world, called "derex smp". Check it out 
 - Configurable `items` list in `config.yml` with custom compost chances (`0.0` to `1.0`), preconfigured with `ROTTEN_FLESH` and all raw fish (`COD`, `SALMON`, `TROPICAL_FISH`, `PUFFERFISH`)
 - Player right-click composting with vanilla composter particles, fill/success/ready sounds, layer 0 100% guarantee, and no item consumption in Creative mode
 - Automated hopper-to-composter feeding for auto bone meal farms, with vanilla bottom-hopper bone meal output and comparator updates
-- Lightweight event-driven hopper tracking (no chunk scanning, cancels task when idle, skips unloaded chunks and redstone-locked hoppers) that respects `spigot.yml` `ticks-per.hopper-transfer`
+- Lightweight event-driven hopper tracking (no chunk scanning, cancels task when idle, skips unloaded chunks and redstone-locked hoppers) that respects the hopper transfer rate of the server
 - Compatible with claim/protection plugins (`ignoreCancelled`) and multi-version Paper/Purpur servers (1.16.5–26.x+)
 
 ## Join our dev discord!  
